@@ -56,6 +56,13 @@
 - `main` への Pull request では CI が lint・format・build を実行する (`.github/workflows/ci.yml`)
 - `main` への push では build 後に Cloudflare Workers へデプロイする (`.github/workflows/deploy.yml`)
 
+## Tor Onion ビルド
+
+onion 版は `http://datensiedarcss5timidn2ql4cmyaqyoywstaevwbgnfrqtrhaejpwyd.onion/` で公開し、ブログはその `blog.` サブドメインに置く。
+ビルドは `BUILD_TARGET=onion` を設定して行う。PowerShell では `$env:BUILD_TARGET = 'onion'; pnpm build`。
+このビルドでは Cloudflare アダプタを外し、サイトとブログの URL を onion アドレスへ切り替えて、静的ファイルサーバー向けの出力を `dist/` に出す。
+変数を設定しない場合は、通常の Cloudflare Workers 向けビルドになる。
+
 ## ライセンス
 
 本リポジトリ内のソースコードは、GNU Affero General Public License v3.0 only（AGPL-3.0-only）の下で提供されています。詳細は、リポジトリルートの [`LICENSE.txt`](./LICENSE.txt) ファイルを参照してください。

@@ -10,7 +10,7 @@ import { getImage } from "astro:assets";
 import { Font } from "astro:assets";
 
 import "@/styles/global.css";
-import { siteConfig } from "@/constants";
+import { isOnionBuild, onionAddress, siteConfig } from "@/constants";
 import { copy, localeAbsoluteUrl, localeFrom, localeUrl, unlocalizedPath } from "@/i18n";
 import myImage from "../assets/bg.png";
 
@@ -35,6 +35,7 @@ const isHome = localizedPath === "/";
 const pageName = localeConfig.siteName;
 const pageDescription = description || localeConfig.siteDefaultDescription;
 const titleTemplate = isHome ? title : `${title} | ${pageName}`;
+const onionLocation = `http://${onionAddress}${Astro.url.pathname}`;
 ---
 
 <html
@@ -54,6 +55,11 @@ const titleTemplate = isHome ? title : `${title} | ${pageName}`;
     <title>{titleTemplate}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={Astro.url.href} />
+    {
+      !isOnionBuild && (
+        <meta http-equiv="onion-location" content={onionLocation} />
+      )
+    }
     <link
       rel="alternate"
       hreflang={siteConfig.locales.ja.lang}

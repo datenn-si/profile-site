@@ -2,7 +2,7 @@ const copyableElms = document.querySelectorAll('[data-copy]') as NodeListOf<HTML
 const copiedMessage = document.documentElement.dataset.copied ?? '';
 copyableElms.forEach((elm) => {
   elm.addEventListener('click', () => {
-    const textToCopy = elm.textContent;
+    const textToCopy = elm.textContent.trim();
     navigator.clipboard.writeText(textToCopy).then(
       () => {
         if ('showingMessage' in elm.dataset) return;

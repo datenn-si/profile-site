@@ -5,7 +5,7 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-import { defaultLocale, locales, siteConfig } from '@/constants';
+import { defaultLocale, isOnionBuild, locales, siteConfig } from '@/constants';
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,7 +19,7 @@ export default defineConfig({
     },
   },
 
-  adapter: cloudflare(),
+  ...(isOnionBuild ? {} : { adapter: cloudflare() }),
 
   fonts: [
     {

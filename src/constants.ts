@@ -2,6 +2,12 @@ export const defaultLocale = 'ja' as const;
 export const locales = ['ja', 'en'] as const;
 export type Locale = (typeof locales)[number];
 
+// The onion build is plain static output for nginx, so it must not
+// reference the clearnet origin or the Cloudflare adapter.
+export const isOnionBuild = process.env.BUILD_TARGET === 'onion';
+export const onionAddress = 'datensiedarcss5timidn2ql4cmyaqyoywstaevwbgnfrqtrhaejpwyd.onion';
+export const blogUrl = isOnionBuild ? `http://blog.${onionAddress}/` : 'https://blog.datenn.si/';
+
 export const siteConfig: {
   readonly siteUrl: string;
   readonly siteDefaultOGImagePath: string;
@@ -22,7 +28,7 @@ export const siteConfig: {
     };
   };
 } = {
-  siteUrl: 'https://datenn.si/',
+  siteUrl: isOnionBuild ? `http://${onionAddress}/` : 'https://datenn.si/',
   siteDefaultOGImagePath: '/og-image.png',
   twitterCardType: 'summary_large_image',
   twitterUserName: 'datenn_si',
@@ -172,14 +178,14 @@ export const projects: {
   {
     name: 'profile-site',
     description: { ja: 'このサイトです。', en: 'This website.' },
-    hpUrl: 'https://datenn.si/',
+    hpUrl: siteConfig.siteUrl,
     repoUrl: 'https://github.com/datenn-si/profile-site',
     mainLang: langMeta.astrojs,
   },
   {
     name: 'blog',
     description: { ja: 'だてんしの個人ブログ', en: "Datenshi's personal blog." },
-    hpUrl: 'https://blog.datenn.si/',
+    hpUrl: blogUrl,
     repoUrl: 'https://github.com/datenn-si/blog',
     mainLang: langMeta.typescript,
   },

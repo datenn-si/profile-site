@@ -1,8 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import ContentBox from "@/components/ContentBox.astro";
-import { socialLinks, techStack, projects } from "@/constants";
-import { copy, localeFrom, localeUrl, localizeSiteHref } from "@/i18n";
+import EmailReveal from "@/components/EmailReveal.astro";
+import { blogUrl, socialLinks, techStack, projects } from "@/constants";
+import { copy, localeFrom, localizeSiteHref } from "@/i18n";
 
 import blogIcon from "@/assets/icon.png";
 import { Image } from "astro:assets";
@@ -16,7 +17,7 @@ const t = copy[locale];
     <ul class="grid grid-cols-3 gap-4 min-[445px]:grid-cols-4">
       <li class="hover:scale-105 hover:opacity-90 transition-[scale,opacity]">
         <a
-          href="https://blog.datenn.si/"
+          href={blogUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="flex flex-col items-center justify-center gap-1"
@@ -76,7 +77,7 @@ const t = copy[locale];
     </ul>
   </ContentBox>
   <ContentBox heading={t.contactHeading}>
-    <p>
+    <p class="mb-1">
       {t.contactBefore}<a
         href="https://x.com/datenn_si"
         target="_blank"
@@ -87,9 +88,9 @@ const t = copy[locale];
         rel="noopener noreferrer">Bluesky</a
       >{t.contactAfter}
     </p>
-    <ul>
+    <ul class="flex flex-col gap-1">
       <li>
-        {t.emailLabel}<a href={localeUrl(locale, "/email")}>{t.viewEmail}</a>
+        {t.emailLabel}<EmailReveal />
       </li>
       <li>
         Discord: <a
