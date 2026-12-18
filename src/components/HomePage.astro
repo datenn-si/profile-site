@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import ContentBox from "@/components/ContentBox.astro";
-import { socialLinks, techStack, projects } from "@/constants";
+import { blogUrl, socialLinks, techStack, projects } from "@/constants";
 import { copy, localeFrom, localeUrl, localizeSiteHref } from "@/i18n";
 
 import blogIcon from "@/assets/icon.png";
@@ -16,7 +16,7 @@ const t = copy[locale];
     <ul class="grid grid-cols-3 gap-4 min-[445px]:grid-cols-4">
       <li class="hover:scale-105 hover:opacity-90 transition-[scale,opacity]">
         <a
-          href="https://blog.datenn.si/"
+          href={blogUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="flex flex-col items-center justify-center gap-1"

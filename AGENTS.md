@@ -31,6 +31,7 @@ This project uses pnpm and Node 22.12+ (`package.json`). CI installs Node 26.
 - Install dependencies: `pnpm install --frozen-lockfile`
 - Start the dev server: `pnpm dev` or `astro dev --background`
 - Build production output: `pnpm build`
+- Build the Tor onion version: set `BUILD_TARGET=onion` and run `pnpm build`. That drops the Cloudflare adapter and switches the site and blog URLs to the onion address in `src/constants.ts`, producing plain static output.
 - Preview the built site: `pnpm preview`
 - Lint: `pnpm lint`
 - Fix lint issues: `pnpm lint:fix`

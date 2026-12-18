@@ -56,6 +56,13 @@ This is the profile site for "Datenshi" (@datenn-si).
 - Pull requests to `main` run CI: lint, format, and build (`.github/workflows/ci.yml`).
 - Pushes to `main` build and deploy to Cloudflare Workers (`.github/workflows/deploy.yml`).
 
+## Tor Onion Build
+
+The onion version is served at `http://datensiedarcss5timidn2ql4cmyaqyoywstaevwbgnfrqtrhaejpwyd.onion/`, with the blog under its `blog.` subdomain.
+Build it with `BUILD_TARGET=onion` set, for example `$env:BUILD_TARGET = 'onion'; pnpm build` in PowerShell.
+That build drops the Cloudflare adapter and points the site and blog URLs at the onion address, producing plain static output in `dist/` for a static file server.
+Without the variable, the build is the usual Cloudflare Workers one.
+
 ## License
 
 The source code in this repository is provided under the GNU Affero General Public License v3.0 only (AGPL-3.0-only). For details, see the [`LICENSE.txt`](./LICENSE.txt) file in the repository root.

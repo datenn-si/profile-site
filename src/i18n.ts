@@ -44,7 +44,7 @@ export const copy: Record<Locale, Copy> = {
     name: 'だてんし',
     iconAlt: 'だてんしのアイコン',
     tagline: 'Web フロントエンドやローカル画像生成など',
-    blogAlt: 'blog.datenn.si の favicon',
+    blogAlt: 'ブログの favicon',
     blogLabel: 'ブログ',
     aboutHeading: '自己紹介',
     aboutBody:
@@ -76,7 +76,7 @@ export const copy: Record<Locale, Copy> = {
     name: 'Datenshi',
     iconAlt: "Datenshi's profile icon",
     tagline: 'Web frontend development and local image generation',
-    blogAlt: 'blog.datenn.si favicon',
+    blogAlt: 'Blog favicon',
     blogLabel: 'Blog',
     aboutHeading: 'About',
     aboutBody:
