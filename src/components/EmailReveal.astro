@@ -1,0 +1,45 @@
+---
+import { copy, localeFrom } from "@/i18n";
+import { getSecret } from "astro:env/server";
+import { createEmailPuzzle } from "@/lib/email-puzzle";
+
+const EMAIL_ADDRESS = getSecret("EMAIL_ADDRESS");
+const puzzle = EMAIL_ADDRESS ? await createEmailPuzzle(EMAIL_ADDRESS) : undefined;
+const t = copy[localeFrom(Astro.currentLocale)];
+---
+
+{
+  puzzle ? (
+    <span
+      data-email-pow
+      data-salt={puzzle.salt}
+      data-iv={puzzle.iv}
+      data-ciphertext={puzzle.ciphertext}
+      data-difficulty={puzzle.difficulty}
+      data-revealing-label={t.revealingEmail}
+    >
+      <button type="button" data-email-reveal class="cursor-pointer hover:text-gray-700">
+        {t.revealEmail}
+      </button>
+      <span
+        data-copy
+        data-email-output
+        class="hidden! cursor-pointer hover:text-gray-700 with-icon"
+      >
+        <span class="icon-[mdi--content-copy] text-base" />
+        <span data-email-text />
+      </span>
+      <noscript>
+        <style>
+          [data-email-reveal] {
+            display: none;
+          }
+        </style>
+        <span>{t.emailNoScript}</span>
+      </noscript>
+    </span>
+    <script src="@/scripts/email-pow"></script>
+  ) : (
+    <span>{t.emailMissing}</span>
+  )
+}

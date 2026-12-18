@@ -21,15 +21,12 @@ type Copy = {
   contactMid: string;
   contactAfter: string;
   emailLabel: string;
-  viewEmail: string;
   projectsHeading: string;
   repository: string;
-  emailTitle: string;
-  emailDescription: string;
   emailMissing: string;
-  encryptionHeading: string;
-  encryptionHosted: string;
-  encryptionDetail: string;
+  revealEmail: string;
+  revealingEmail: string;
+  emailNoScript: string;
   notFound: string;
 };
 
@@ -53,17 +50,13 @@ export const copy: Record<Locale, Copy> = {
     contactBefore: '',
     contactMid: ' や ',
     contactAfter: ' の DM も開放しています。',
-    emailLabel: 'メールアドレス: ',
-    viewEmail: '確認する',
+    emailLabel: 'Email (Tutaでホスト): ',
     projectsHeading: '作ったもの',
     repository: 'リポジトリ',
-    emailTitle: 'メールアドレス',
-    emailDescription: 'だてんしの連絡用メールアドレスを記載しています。',
     emailMissing: '未設定',
-    encryptionHeading: 'エンドツーエンド暗号化',
-    encryptionHosted:
-      'datenn.si ドメインのメールアドレスは Tuta によってホスティングされています。',
-    encryptionDetail: 'Tuta を利用することでエンドツーエンド暗号化されたやり取りができます。',
+    revealEmail: 'アドレスを表示',
+    revealingEmail: '計算中…',
+    emailNoScript: 'アドレスの表示には JavaScript が必要です。',
     notFound: 'お探しのページは見つかりませんでした。',
   },
   en: {
@@ -85,16 +78,13 @@ export const copy: Record<Locale, Copy> = {
     contactBefore: 'You can also contact me via DM on ',
     contactMid: ' or ',
     contactAfter: '.',
-    emailLabel: 'Email: ',
-    viewEmail: 'view address',
+    emailLabel: 'Email (hosted on Tuta): ',
     projectsHeading: 'Projects',
     repository: 'Repository',
-    emailTitle: 'Email Address',
-    emailDescription: 'The contact email address for Datenshi.',
     emailMissing: 'Not configured',
-    encryptionHeading: 'End-to-end encryption',
-    encryptionHosted: 'Email addresses on the datenn.si domain are hosted by Tuta.',
-    encryptionDetail: 'Tuta enables end-to-end encrypted communication.',
+    revealEmail: 'Show address',
+    revealingEmail: 'Computing…',
+    emailNoScript: 'JavaScript is required to show the address.',
     notFound: 'The page you requested could not be found.',
   },
 };
